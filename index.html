@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doce Arte Confeitaria - Cursos, Doces & Bolos Personalizados</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset e configurações gerais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #fff9f5;
+            color: #5a3921;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Cabeçalho */
+        header {
+            background: 
+                linear-gradient(rgba(139, 69, 19, 0.85), rgba(160, 82, 45, 0.9)),
+                url('https://images.unsplash.com/photo-1555507036-ab794f27d2e9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .logo {
+            font-size: 4.5rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+            letter-spacing: 2px;
+            color: #ffd700;
+        }
+        
+        .tagline {
+            font-size: 1.8rem;
+            font-style: italic;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.3);
+            margin-bottom: 30px;
+            color: #fff;
+        }
+        
+        .header-btns {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .header-btn {
+            display: inline-block;
+            background-color: #ffd700;
+            color: #8b4513;
+            padding: 14px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 10;
+        }
+        
+        .header-btn.secondary {
+            background-color: transparent;
+            border: 2px solid #ffd700;
+            color: #ffd700;
+        }
+        
+        .header-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+        }
+        
+        .header-btn:hover:not(.secondary) {
+            background-color: #ffed4e;
+        }
+        
+        .header-btn.secondary:hover {
+            background-color: #ffd700;
+            color: #8b4513;
+        }
+        
+        /* Animação do Bolo */
+        .cake-animation {
+            position: absolute;
+            bottom: 0;
+            right: 10%;
+            width: 200px;
+            height: 200px;
+            z-index: 1;
+            opacity: 0.9;
+        }
+        
+        .cake {
+            position: absolute;
+            width: 150px;
+            height: 120px;
+            bottom: 0;
+            right: 0;
+            animation: float 5s ease-in-out infinite;
+        }
+        
+        .cake-layer {
+            position: absolute;
+            width: 150px;
+            height: 40px;
+            background: #ffd700;
+            border-radius: 10px 10px 0 0;
+            bottom: 0;
+        }
+        
+        .cake-layer:nth-child(2) {
+            bottom: 40px;
+            background: #ffb6c1;
+            width: 130px;
+            left: 10px;
+        }
+        
+        .cake-layer:nth-child(3) {
+            bottom: 80px;
+            background: #98fb98;
+            width: 110px;
+            left: 20px;
+        }
+        
+        .cake-topper {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: #ff6b6b;
+            border-radius: 50%;
+            bottom: 110px;
+            left: 60px;
+            animation: bounce 2s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(2deg); }
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        /* Seções */
+        section {
+            padding: 80px 0;
+        }
+        
+        h2 {
+            text-align: center;
+            margin-bottom: 50px;
+            color: #8b4513;
+            font-size: 2.8rem;
+            position: relative;
+        }
+        
+        h2:after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 5px;
+            background: linear-gradient(to right, #ffd700, #ff6b6b);
+            margin: 20px auto 0;
+            border-radius: 5px;
+        }
+        
+        /* Sobre Nós */
+        .about {
+            background-color: #fff9f5;
+            text-align: center;
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 50px;
+        }
+        
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+            max-width: 600px;
+            font-size: 1.1rem;
+            text-align: left;
+            color: #5a3921;
+        }
+        
+        .about-text p {
+            margin-bottom: 20px;
+        }
+        
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+            max-width: 500px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            transform: rotate(2deg);
+            transition: transform 0.5s ease;
+        }
+        
+        .about-image:hover {
+            transform: rotate(0deg) scale(1.02);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        /* Categorias de Produtos */
+        .categories {
+            background: linear-gradient(to bottom, #fff9f5, #fff0e5);
+        }
+        
+        .category-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .category-tab {
+            background: white;
+            border: none;
+            color: #8b4513;
+            padding: 15px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .category-tab.active, .category-tab:hover {
+            background: #8b4513;
+            color: white;
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(139, 69, 19, 0.3);
+        }
+        
+        .category-tab i {
+            font-size: 1.3rem;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .product-card {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+            padding: 25px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #ff6b6b;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 200px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+        
+        .product-name {
+            font-weight: bold;
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: #5a3921;
+        }
+        
+        .product-description {
+            margin-bottom: 15px;
+            color: #7a5c3c;
+            font-size: 0.95rem;
+            min-height: 60px;
+        }
+        
+        .product-price {
+            color: #8b4513;
+            font-size: 1.6rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .product-btn {
+            display: inline-block;
+            background: #8b4513;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            width: 100%;
+            text-align: center;
+        }
+        
+        .product-btn:hover {
+            background: #a0522d;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 10px rgba(139, 69, 19, 0.3);
+        }
+        
+        /* Cursos */
+        .courses {
+            background-color: #fff9f5;
+        }
+        
+        .courses-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .course-card {
+            background: linear-gradient(135deg, #fff9f5 0%, #ffffff 100%);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .course-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .course-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .course-card:hover .course-image img {
+            transform: scale(1.1);
+        }
+        
+        .course-content {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .course-icon {
+            font-size: 2.5rem;
+            color: #8b4513;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .course-title {
+            font-size: 1.5rem;
+            color: #8b4513;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .course-description {
+            margin-bottom: 20px;
+            flex-grow: 1;
+            text-align: center;
+            color: #5a3921;
+        }
+        
+        .course-details {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            color: #7a5c3c;
+        }
+        
+        .course-detail {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .course-btn {
+            display: inline-block;
+            background-color: #8b4513;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            text-align: center;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+        }
+        
+        .course-btn:hover {
+            background-color: #a0522d;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(139, 69, 19, 0.3);
+        }
+        
+        /* Contatos */
+        .contact {
+            background: linear-gradient(to bottom, #fff0e5, #fff9f5);
+        }
+        
+        .contact-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            justify-content: center;
+        }
+        
+        .contact-info {
+            flex: 1;
+            min-width: 300px;
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .contact-info h3 {
+            color: #8b4513;
+            margin-bottom: 25px;
+            text-align: center;
+            font-size: 1.8rem;
+        }
+        
+        .contact-details {
+            margin-bottom: 30px;
+        }
+        
+        .contact-details p {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            font-size: 1.1rem;
+            color: #5a3921;
+        }
+        
+        .contact-details i {
+            margin-right: 15px;
+            color: #8b4513;
+            width: 25px;
+            font-size: 1.2rem;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background-color: #8b4513;
+            color: white;
+            border-radius: 50%;
+            text-decoration: none;
+            font-size: 1.3rem;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            transform: translateY(-5px);
+        }
+        
+        .social-icon.facebook:hover {
+            background-color: #3b5998;
+        }
+        
+        .social-icon.instagram:hover {
+            background-color: #e4405f;
+        }
+        
+        .social-icon.whatsapp:hover {
+            background-color: #25D366;
+        }
+        
+        .social-icon.email:hover {
+            background-color: #D44638;
+        }
+        
+        .map {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .map iframe {
+            width: 100%;
+            height: 100%;
+            min-height: 350px;
+            border: none;
+        }
+        
+        .whatsapp-btn {
+            display: inline-block;
+            background-color: #25D366;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 20px;
+            transition: background-color 0.3s ease;
+            width: 100%;
+            text-align: center;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+        }
+        
+        .whatsapp-btn:hover {
+            background-color: #128C7E;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(37, 211, 102, 0.4);
+        }
+        
+        /* Rodapé */
+        footer {
+            background-color: #5a3921;
+            color: #f8f0e8;
+            text-align: center;
+            padding: 40px 0;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 20px;
+            color: #ffd700;
+        }
+        
+        .footer-section p, .footer-section a {
+            color: #f8f0e8;
+            margin-bottom: 10px;
+            display: block;
+            text-decoration: none;
+        }
+        
+        .footer-section a:hover {
+            color: #ffd700;
+        }
+        
+        .copyright {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #7a5c3c;
+        }
+        
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .products-grid, .courses-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .about-content, .contact-content, .footer-content {
+                flex-direction: column;
+            }
+            
+            .logo {
+                font-size: 3rem;
+            }
+            
+            .tagline {
+                font-size: 1.4rem;
+            }
+            
+            .header-btns {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .header-btn {
+                width: 80%;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+            
+            .cake-animation {
+                display: none;
+            }
+            
+            .category-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .category-tab {
+                width: 80%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Cabeçalho -->
+    <header>
+        <div class="container">
+            <h1 class="logo">Doce Arte</h1>
+            <p class="tagline">Confeitaria Artesanal - Cursos, Doces & Bolos Personalizados</p>
+            <div class="header-btns">
+                <a href="#produtos" class="header-btn">Ver Produtos</a>
+                <a href="#cursos" class="header-btn secondary">Ver Cursos</a>
+            </div>
+        </div>
+        
+        <!-- Animação do Bolo -->
+        <div class="cake-animation">
+            <div class="cake">
+                <div class="cake-layer"></div>
+                <div class="cake-layer"></div>
+                <div class="cake-layer"></div>
+                <div class="cake-topper"></div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Sobre Nós -->
+    <section class="about">
+        <div class="container">
+            <h2>Sobre Nós</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Há mais de 10 anos, a Doce Arte Confeitaria encanta paladares com doces, salgados e bolos artesanais de alta qualidade. Nossa paixão pela confeitaria nos motiva a criar produtos únicos e saborosos.</p>
+                    <p>Utilizamos apenas ingredientes selecionados e receitas exclusivas para garantir que cada mordida seja uma experiência memorável. Da festa mais simples ao evento mais sofisticado, estamos aqui para adoçar seus momentos especiais.</p>
+                    <p>Além de produzir delícias, compartilhamos nosso conhecimento através de cursos especializados para quem deseja aprender a arte da confeitaria.</p>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1559620192-032c4bc4674e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Interior da Confeitaria Doce Arte">
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Produtos -->
+    <section class="categories" id="produtos">
+        <div class="container">
+            <h2>Nossos Produtos</h2>
+            
+            <div class="category-tabs">
+                <button class="category-tab active" data-category="all">
+                    <i class="fas fa-star"></i> Todos
+                </button>
+                <button class="category-tab" data-category="bolos">
+                    <i class="fas fa-birthday-cake"></i> Bolos
+                </button>
+                <button class="category-tab" data-category="doces">
+                    <i class="fas fa-candy-cane"></i> Doces Finos
+                </button>
+                <button class="category-tab" data-category="salgados">
+                    <i class="fas fa-pizza-slice"></i> Salgados
+                </button>
+                <button class="category-tab" data-category="tortas">
+                    <i class="fas fa-pie-chart"></i> Tortas
+                </button>
+            </div>
+            
+            <div class="products-grid">
+                <div class="product-card" data-category="bolos">
+                    <div class="product-badge">Mais Vendido</div>
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Bolo de Chocolate">
+                    </div>
+                    <div class="product-name">Bolo de Chocolate</div>
+                    <div class="product-description">Bolo de chocolate úmido com recheio de brigadeiro e cobertura de ganache.</div>
+                    <div class="product-price">450 MT/kg</div>
+                    <a href="https://wa.me/258847654321?text=Olá! Gostaria de encomendar um Bolo de Chocolate" class="product-btn">Encomendar</a>
+                </div>
+                
+                <div class="product-card" data-category="bolos">
+                    <div class="product-image">
+                        <img src="https://receitasdebemcasado.com/wp-content/uploads/2025/05/receitas-com-bolo-de-cenoura.png" alt="Bolo de Cenoura">
+                    </div>
+                    <div class="product-name">Bolo de Cenoura</div>
+                    <div class="product-description">Bolo de cenoura fofinho com cobertura de chocolate e decoração a gosto.</div>
+                    <div class="product-price">380 MT/kg</div>
+                    <a href="https://wa.me/258847654321?text=Olá! Gostaria de encomendar um Bolo de Cenoura" class="product-btn">Encomendar</a>
+                </div>
+                
+                <div class="product-card" data-category="doces">
+                    <div class="product-badge">Novidade</div>
+                    <div class="product-image">
+                        <img src="https://canaldareceita.com.br/wp-content/uploads/2025/05/Brigadeiro-Gourmet.jpg" alt="Brigadeiros Gourmet">
+                    </div>
+                    <div class="product-name">Brigadeiros Gourmet</div>
+                    <div class="product-description">Brigadeiros artesanais com sabores especiais: ninho, nutella, oreo e tradicional.</div>
+                    <div class="product-price">80 MT (12 unidades)</div>
+                    <a href="https://wa.me/258847654321?text=Olá! Gostaria de encomendar Brigadeiros Gourmet" class="product-btn">Encomendar</a>
+                </div>
+                
+                <div class="product-card" data-category="doces">
+                    <div class="product-image">
+                        <img src="https://i.ytimg.com/vi/gBDYHnQtCII/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLBnfUfn5iB1S_Yh8__yGJk8xtUbSw" alt="Beijinhos">
+                    </div>
+                    <div class="product-name">Beijinhos de Coco</div>
+                    <div class="product-description">Docinhos de coco com leite condensado, enrolados em coco ralado e cravo decorativo.</div>
+                    <div class="product-price">70 MT (12 unidades)</div>
+                    <a href="https://wa.me/258847654321?text=Olá! Gostaria de encomendar Beijinhos de Coco" class="product-btn">Encomendar</a>
+                </div>
+                
+                <div class="product-card" data-category="salgados">
+                    <div class="product-image">
+                        <img src="https://salgadosparavender.com.br/wp-content/uploads/2024/05/coxinha-para-vender.jpg" alt="Coxinhas">
+                    </div>
+                    <div class="product-name">Coxinhas Recheadas</div>
+                    <div class="product-description">Coxinhas de frango com catupiry, carne seca ou calabresa, massa crocante e recheio generoso.</div>
+                    <div class="product-price">25 MT (unidade)</div>
+                    <a href="https://wa.me/258847654321?text=Olá! Gostaria de encomendar Coxinhas Recheadas" class="product-btn">Encomendar</a>
+                </div>
+                
+                <div class="product-card" data-category="salgados">
+                    <div class="product-image">
+                        <img src="https://cdn0.tudoreceitas.com/pt/posts/7/8/1/empadinha_de_frango_cremosa_9187_600.jpg" alt="Empadas">
+                    </div>
+                    <div class="product-name">Empadinhas</div>
+                    <div class="product-description">Empadinhas de palmito, frango ou queijo com massa amanteigada e recheio cremoso.</div>
+                    <div class="product-price">20 MT (unidade)</div>
+                    <a href="https://wa.me/258847654321?text=Olá! Gostaria de encomendar Empadinhas" class="product-btn">Encomendar</a>
+                </div>
+                
+                <div class="product-card" data-category="tortas">
+                    <div class="product-image">
+                        <img src="https://img.band.com.br/image/2023/05/29/torta-de-limao-184350.jpg" alt="Torta de Limão">
+                    </div>
+                    <div class="product-name">Torta de Limão</div>
+                    <div class="product-description">Torta de limão com base de biscoito, recheio cremoso e merengue italiano.</div>
+                    <div class="product-price">350 MT (torta média)</div>
+                    <a href="https://wa.me/258847654321?text=Olá! Gostaria de encomendar uma Torta de Limão" class="product-btn">Encomendar</a>
+                </div>
+                
+                <div class="product-card" data-category="tortas">
+                    <div class="product-image">
+                        <img src="https://www.receiteria.com.br/wp-content/uploads/torta-holandesa-com-creme-de-chocolate-branco-e1691690899431.jpg" alt="Torta Holandesa">
+                    </div>
+                    <div class="product-name">Torta Holandesa</div>
+                    <div class="product-description">Torta com base crocante, creme de baunilha e cobertura de chocolate.</div>
+                    <div class="product-price">400 MT (torta média)</div>
+                    <a href="https://wa.me/258847654321?text=Olá! Gostaria de encomendar uma Torta Holandesa" class="product-btn">Encomendar</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Cursos -->
+    <section class="courses" id="cursos">
+        <div class="container">
+            <h2>Nossos Cursos</h2>
+            <div class="courses-container">
+                <div class="course-card">
+                    <div class="course-image">
+                        <img src="https://www.decoracaofacil.com.br/wp-content/uploads/2022/02/decoracao-de-bolo-de-aniversario-feminino-rose-26.jpg" alt="Curso de Bolos Decorados">
+                    </div>
+                    <div class="course-content">
+                        <div class="course-icon">
+                            <i class="fas fa-birthday-cake"></i>
+                        </div>
+                        <h3 class="course-title">Bolos Decorados</h3>
+                        <p class="course-description">Aprenda técnicas profissionais para decorar bolos para festas, casamentos e eventos especiais.</p>
+                        <div class="course-details">
+                            <div class="course-detail">
+                                <i class="far fa-clock"></i> 20 horas
+                            </div>
+                            <div class="course-detail">
+                                <i class="fas fa-user-friends"></i> 10 vagas
+                            </div>
+                            <div class="course-detail">
+                                <i class="fas fa-star"></i> Iniciante
+                            </div>
+                        </div>
+                        <div class="product-price">2.500 MT</div>
+                        <a href="https://wa.me/258847654321?text=Olá! Gostaria de me inscrever no Curso de Bolos Decorados" class="course-btn">Inscrever-se</a>
+                    </div>
+                </div>
+                
+                <div class="course-card">
+                    <div class="course-image">
+                        <img src="https://images.unsplash.com/photo-1483695028939-5bb13f8648b0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Curso de Doces Finos">
+                    </div>
+                    <div class="course-content">
+                        <div class="course-icon">
+                            <i class="fas fa-candy-cane"></i>
+                        </div>
+                        <h3 class="course-title">Doces Finos</h3>
+                        <p class="course-description">Domine a arte de fazer doces sofisticados para eventos e empreendedorismo.</p>
+                        <div class="course-details">
+                            <div class="course-detail">
+                                <i class="far fa-clock"></i> 16 horas
+                            </div>
+                            <div class="course-detail">
+                                <i class="fas fa-user-friends"></i> 12 vagas
+                            </div>
+                            <div class="course-detail">
+                                <i class="fas fa-star"></i> Intermediário
+                            </div>
+                        </div>
+                        <div class="product-price">2.000 MT</div>
+                        <a href="https://wa.me/258847654321?text=Olá! Gostaria de me inscrever no Curso de Doces Finos" class="course-btn">Inscrever-se</a>
+                    </div>
+                </div>
+                
+                <div class="course-card">
+                    <div class="course-image">
+                        <img src="https://media.istockphoto.com/id/1493482723/pt/foto/rice-beans-grilled-chicken-steak-salad.jpg?s=612x612&w=0&k=20&c=vRfHmxp7BIOoMf529VtyXGW-Dd7tIWDk4fkFJOI-EoU=" alt="Curso de Confeitaria Básica">
+                    </div>
+                    <div class="course-content">
+                        <div class="course-icon">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <h3 class="course-title">Confeitaria Básica</h3>
+                        <p class="course-description">Curso completo para iniciantes na confeitaria, desde bolos simples até técnicas básicas.</p>
+                        <div class="course-details">
+                            <div class="course-detail">
+                                <i class="far fa-clock"></i> 24 horas
+                            </div>
+                            <div class="course-detail">
+                                <i class="fas fa-user-friends"></i> 15 vagas
+                            </div>
+                            <div class="course-detail">
+                                <i class="fas fa-star"></i> Iniciante
+                            </div>
+                        </div>
+                        <div class="product-price">3.000 MT</div>
+                        <a href="https://wa.me/258847654321?text=Olá! Gostaria de me inscrever no Curso de Confeitaria Básica" class="course-btn">Inscrever-se</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contatos -->
+    <section class="contact">
+        <div class="container">
+            <h2>Contactos</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Entre em Contato</h3>
+                    <div class="contact-details">
+                        <p><i class="fas fa-phone"></i> +258 84 765 4321</p>
+                        <p><i class="fas fa-envelope"></i> contato@docearte.co.mz</p>
+                        <p><i class="fas fa-map-marker-alt"></i> Av. Principal, Maputo</p>
+                        <p><i class="fas fa-clock"></i> Segunda a Sábado: 8h-20h</p>
+                    </div>
+                    
+                    <a href="https://wa.me/258847654321" class="whatsapp-btn">
+                        <i class="fab fa-whatsapp"></i> Encomendar via WhatsApp
+                    </a>
+                    
+                    <div class="social-links">
+                        <a href="https://facebook.com/docearte" class="social-icon facebook" target="_blank">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://instagram.com/docearte" class="social-icon instagram" target="_blank">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://wa.me/258847654321" class="social-icon whatsapp" target="_blank">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="mailto:contato@docearte.co.mz" class="social-icon email">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="map">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3587.965346105012!2d32.57120231502937!3d-25.96898398354715!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1ee69b203b8b5c3d%3A0x63e70296f7a53b1e!2sMaputo%2C%20Mozambique!5e0!3m2!1sen!2s!4v1649872345678!5m2!1sen!2s" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Rodapé -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Doce Arte Confeitaria</h3>
+                    <p>Doces, salgados e bolos artesanais de alta qualidade. Cursos especializados para quem ama confeitaria.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Links Rápidos</h3>
+                    <a href="#produtos">Produtos</a>
+                    <a href="#cursos">Cursos</a>
+                    <a href="#contato">Contato</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contato</h3>
+                    <p><i class="fas fa-phone"></i> +258 84 765 4321</p>
+                    <p><i class="fas fa-envelope"></i> contato@docearte.co.mz</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Av. Principal, Maputo</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Doce Arte Confeitaria. Todos os direitos reservados.</p>
+                <p>Doces & Salgados Artesanais - Cursos de Confeitaria - Fazemos seus momentos mais doces!</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Filtro de categorias
+        document.addEventListener('DOMContentLoaded', function() {
+            const categoryTabs = document.querySelectorAll('.category-tab');
+            const productCards = document.querySelectorAll('.product-card');
+            
+            categoryTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // Remove active class de todas as abas
+                    categoryTabs.forEach(t => t.classList.remove('active'));
+                    // Adiciona active class à aba clicada
+                    this.classList.add('active');
+                    
+                    const category = this.getAttribute('data-category');
+                    
+                    productCards.forEach(card => {
+                        if (category === 'all' || card.getAttribute('data-category') === category) {
+                            card.style.display = 'block';
+                            setTimeout(() => {
+                                card.style.opacity = '1';
+                                card.style.transform = 'translateY(0)';
+                            }, 100);
+                        } else {
+                            card.style.opacity = '0';
+                            card.style.transform = 'translateY(20px)';
+                            setTimeout(() => {
+                                card.style.display = 'none';
+                            }, 300);
+                        }
+                    });
+                });
+            });
+            
+            // Animação de entrada dos produtos
+            productCards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                
+                setTimeout(() => {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        });
+    </script>
+</body>
+</html>
